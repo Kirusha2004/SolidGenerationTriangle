@@ -1,0 +1,125 @@
+﻿<Window x:Class="Solid7_lab.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Генератор узора треугольников SolidWorks" 
+        Height="650" Width="1000" WindowStartupLocation="CenterScreen" MinWidth="900">
+    <!-- Увеличил ширину окна для лучшего размещения текста -->
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </Window.Resources>
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#F5F5F5" Offset="0"/>
+            <GradientStop Color="#B0C4DE" Offset="1"/>
+        </LinearGradientBrush>
+    </Window.Background>
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Генератор узора треугольников SolidWorks" 
+                  FontSize="24" 
+                  FontWeight="Bold" 
+                  Margin="0,0,0,20"
+                  Foreground="#333"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Ввод параметров -->
+            <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                <!-- Параметры матрицы -->
+                <GroupBox Header="Параметры матрицы" Padding="10" BorderBrush="#2196F3">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,5">
+                            <TextBlock Text="Мин. X (шт):" Width="100" VerticalAlignment="Center"/>
+                            <TextBox x:Name="textBoxMinX" Width="100" Margin="5,0" Text="3"/>
+                            <TextBlock Text="Макс. X (шт):" Width="100" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            <TextBox x:Name="textBoxMaxX" Width="100" Margin="5,0" Text="3"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,5">
+                            <TextBlock Text="Шаг X (шт):" Width="100" VerticalAlignment="Center"/>
+                            <TextBox x:Name="textBoxStepX" Width="100" Margin="5,0" Text="0"/>
+                            <TextBlock Text="Шаг Y (шт):" Width="100" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            <TextBox x:Name="textBoxStepY" Width="100" Margin="5,0" Text="0"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,5">
+                            <TextBlock Text="Мин. Y (шт):" Width="100" VerticalAlignment="Center"/>
+                            <TextBox x:Name="textBoxMinY" Width="100" Margin="5,0" Text="3"/>
+                            <TextBlock Text="Макс. Y (шт):" Width="100" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            <TextBox x:Name="textBoxMaxY" Width="100" Margin="5,0" Text="3"/>
+                        </StackPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Параметры области -->
+                <GroupBox Header="Параметры области" Padding="10" BorderBrush="#2196F3" Margin="0,10,0,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,5">
+                            <TextBlock Text="X1 (м):" Width="100" VerticalAlignment="Center"/>
+                            <TextBox x:Name="textBoxX1" Width="100" Margin="5,0" Text="-0.025" IsEnabled="{Binding ElementName=radioButtonManual, Path=IsChecked}"/>
+                            <TextBlock Text="X2 (м):" Width="100" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            <TextBox x:Name="textBoxX2" Width="100" Margin="5,0" Text="0.035" IsEnabled="{Binding ElementName=radioButtonManual, Path=IsChecked}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,5">
+                            <TextBlock Text="Y1 (м):" Width="100" VerticalAlignment="Center"/>
+                            <TextBox x:Name="textBoxY1" Width="100" Margin="5,0" Text="0.015" IsEnabled="{Binding ElementName=radioButtonManual, Path=IsChecked}"/>
+                            <TextBlock Text="Y2 (м):" Width="100" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            <TextBox x:Name="textBoxY2" Width="100" Margin="5,0" Text="0.075" IsEnabled="{Binding ElementName=radioButtonManual, Path=IsChecked}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,5">
+                            <TextBlock Text="Z1 (м):" Width="100" VerticalAlignment="Center"/>
+                            <TextBox x:Name="textBoxZ1" Width="100" Margin="5,0" Text="0" IsEnabled="{Binding ElementName=radioButtonManual, Path=IsChecked}"/>
+                            <TextBlock Text="Z2 (м):" Width="100" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            <TextBox x:Name="textBoxZ2" Width="100" Margin="5,0" Text="0.16" IsEnabled="{Binding ElementName=radioButtonManual, Path=IsChecked}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Параметры треугольника -->
+                <GroupBox Header="Параметры треугольника" Padding="10" BorderBrush="#2196F3" Margin="0,10,0,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,5">
+                            <TextBlock Text="Длина стороны (мм):" Width="120" VerticalAlignment="Center"/>
+                            <TextBox x:Name="textBoxA" Width="100" Margin="5,0" Text="5"/>
+                        </StackPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Тип узора -->
+                <GroupBox Header="Тип узора" Padding="10" BorderBrush="#2196F3" Margin="0,10,0,0">
+                    <StackPanel>
+                        <RadioButton x:Name="radioButtonAuto" Content="Автоматический размер" IsChecked="True" Margin="0,5"/>
+                        <RadioButton x:Name="radioButtonManual" Content="Ручной размер" Margin="0,5"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Кнопки управления -->
+                <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                    <Button Content="Создать узор" Click="GeneratePattern_Click" Width="120" Height="40" Background="#2196F3" Foreground="White" Margin="0,0,10,0"/>
+                    <Button Content="Очистить предыдущие" Click="ClearPrevious_Click" Width="120" Height="40" Background="#FF9800" Foreground="White" Margin="0,0,10,0"/>
+                    <Button Content="Очистить все" Click="ClearAll_Click" Width="120" Height="40" Background="#F44336" Foreground="White" Margin="0,0,10,0"/>
+                    <Button Content="Рассчитать размеры" Click="CalculateDimensions_Click" Width="120" Height="40" Background="#4CAF50" Foreground="White"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Вывод информации -->
+            <StackPanel Grid.Column="1">
+                <GroupBox Header="Информация о поле" Padding="10" BorderBrush="#2196F3">
+                    <StackPanel>
+                        <TextBlock x:Name="textBlockInfo" Text="Информация о поле появится здесь" TextWrapping="Wrap" MaxWidth="300"/>
+                        <TextBlock x:Name="textBlockPoints" Text="Точки появятся здесь" TextWrapping="Wrap" Margin="0,10,0,0" MaxWidth="300"/>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window> 
